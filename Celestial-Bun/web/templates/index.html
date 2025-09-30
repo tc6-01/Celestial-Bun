@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>玄学工坊 - AI命理解读</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- 左侧导航栏 -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">✧</span>
+                    <div class="logo-text">
+                        <h2>玄学工坊</h2>
+                        <p>AI命理解读</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <h3>主要功能</h3>
+                    <ul>
+                        <li class="nav-item active" data-view="bazi">
+                            <span class="nav-icon">📊</span>
+                            <span>八字计算</span>
+                        </li>
+                        <li class="nav-item" data-view="plum">
+                            <span class="nav-icon">⭕</span>
+                            <span>梅花易数</span>
+                        </li>
+                        <li class="nav-item" data-view="ai-reading">
+                            <span class="nav-icon">🤖</span>
+                            <span>AI解读</span>
+                        </li>
+                        <li class="nav-item" data-view="history">
+                            <span class="nav-icon">📖</span>
+                            <span>历史记录</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <h3>个人中心</h3>
+                    <ul>
+                        <li class="nav-item" data-view="profile">
+                            <span class="nav-icon">👤</span>
+                            <span>个人中心</span>
+                        </li>
+                        <li class="nav-item" data-view="plan">
+                            <span class="nav-icon">📋</span>
+                            <span>订阅计划</span>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <span class="user-avatar">R</span>
+                    <div class="user-details">
+                        <span class="username">roubao</span>
+                        <span class="user-type">普通用户</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 主内容区域 -->
+        <main class="main-content">
+            <!-- 顶部导航 -->
+            <header class="top-nav">
+                <div class="breadcrumb">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">AI解读</span>
+                </div>
+                <div class="nav-actions">
+                    <button class="btn btn-outline">历史记录</button>
+                    <button class="btn btn-primary">新对话</button>
+                </div>
+            </header>
+
+            <!-- 八字计算视图 -->
+            <div id="bazi-view" class="view active">
+                <div class="content-wrapper">
+                    <!-- 基本信息卡片 -->
+                    <div class="card basic-info-card">
+                        <div class="card-header">
+                            <h3>● 基本信息</h3>
+                            <button class="edit-btn">✏️</button>
+                        </div>
+                        <div class="card-content">
+                            <form id="basic-info-form">
+                                <div class="form-grid">
+                                    <div class="form-field">
+                                        <label>姓名</label>
+                                        <input type="text" id="name" value="王洋洋" placeholder="请输入姓名">
+                                    </div>
+                                    <div class="form-field">
+                                        <label>性别</label>
+                                        <select id="gender">
+                                            <option value="男" selected>男</option>
+                                            <option value="女">女</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-field">
+                                        <label>历法</label>
+                                        <select id="calendar">
+                                            <option value="公历" selected>公历</option>
+                                            <option value="农历">农历</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-field">
+                                        <label>生肖</label>
+                                        <input type="text" id="zodiac" value="羊" readonly>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-field datetime-field">
+                                    <label>出生时间</label>
+                                    <input type="datetime-local" id="birth-time" value="2003-06-30T17:00">
+                                </div>
+                                
+                                <div class="form-field location-field">
+                                    <label>出生地点</label>
+                                    <input type="text" id="birth-location" value="河南省 南阳市 唐河县" placeholder="省 市 区/县">
+                                </div>
+                                
+                                <div class="form-field">
+                                    <label>创建时间</label>
+                                    <input type="text" value="2025-09-29 16:17:43" readonly>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary calculate-btn">计算八字</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- 四柱八字卡片 -->
+                    <div class="card bazi-card">
+                        <div class="card-header">
+                            <h3>● 四柱八字</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="bazi-display" id="bazi-display">
+                                <div class="pillar">
+                                    <div class="pillar-type">年柱</div>
+                                    <div class="pillar-tiangan">癸</div>
+                                    <div class="pillar-dizhi">未</div>
+                                    <div class="pillar-wuxing">水土行</div>
+                                    <div class="pillar-shensha">正印</div>
+                                    <div class="pillar-nayin">纳音：杨柳木</div>
+                                </div>
+                                <div class="pillar">
+                                    <div class="pillar-type">月柱</div>
+                                    <div class="pillar-tiangan">戊</div>
+                                    <div class="pillar-dizhi">午</div>
+                                    <div class="pillar-wuxing">土火行</div>
+                                    <div class="pillar-shensha">偏财</div>
+                                    <div class="pillar-nayin">纳音：天上火</div>
+                                </div>
+                                <div class="pillar">
+                                    <div class="pillar-type">日柱</div>
+                                    <div class="pillar-tiangan">甲</div>
+                                    <div class="pillar-dizhi">戌</div>
+                                    <div class="pillar-wuxing">木土行</div>
+                                    <div class="pillar-shensha">比肩</div>
+                                    <div class="pillar-nayin">纳音：山头火</div>
+                                </div>
+                                <div class="pillar">
+                                    <div class="pillar-type">时柱</div>
+                                    <div class="pillar-tiangan">王</div>
+                                    <div class="pillar-dizhi">申</div>
+                                    <div class="pillar-wuxing">水金行</div>
+                                    <div class="pillar-shensha">偏印</div>
+                                    <div class="pillar-nayin">纳音：剑锋金</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 大运流程卡片 -->
+                    <div class="card dayun-card">
+                        <div class="card-header">
+                            <h3>● 大运流程</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="dayun-info">
+                                <div class="dayun-basic">
+                                    <div class="dayun-item">
+                                        <span class="label">起运年龄</span>
+                                        <span class="value">9岁</span>
+                                    </div>
+                                    <div class="dayun-item">
+                                        <span class="label">开始天数</span>
+                                        <span class="value">2952天</span>
+                                    </div>
+                                    <div class="dayun-item">
+                                        <span class="label">排列方式</span>
+                                        <span class="value">逆排</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="dayun-timeline">
+                                    <div class="dayun-period">
+                                        <div class="period-age">9-18岁</div>
+                                        <div class="period-year">2011-2020</div>
+                                    </div>
+                                    <div class="dayun-period current">
+                                        <div class="period-age">19-28岁</div>
+                                        <div class="period-year">2021-2030</div>
+                                        <div class="current-label">当前</div>
+                                    </div>
+                                    <div class="dayun-period">
+                                        <div class="period-age">29-38岁</div>
+                                        <div class="period-year">2031-2040</div>
+                                    </div>
+                                    <div class="dayun-period">
+                                        <div class="period-age">39-48岁</div>
+                                        <div class="period-year">2041-2050</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI解读视图 -->
+            <div id="ai-reading-view" class="view">
+                <div class="ai-container">
+                    <div class="ai-header">
+                        <div class="ai-avatar">🤖</div>
+                        <div class="ai-title">
+                            <h2>AI命理大师</h2>
+                            <p>基于您的生辰八字，为您解读命理玄机</p>
+                        </div>
+                    </div>
+                    
+                    <div class="ai-suggestions">
+                        <button class="suggestion-btn">分析我的性格特点和天赋才能</button>
+                        <button class="suggestion-btn">解读我的事业财运发展</button>
+                        <button class="suggestion-btn">分析我的感情运势和婚姻</button>
+                        <button class="suggestion-btn">解读我的健康运势</button>
+                    </div>
+                    
+                    <div class="chat-container">
+                        <div class="chat-messages" id="chat-messages"></div>
+                        
+                        <div class="chat-input-area">
+                            <div class="chat-input-wrapper">
+                                <input type="text" id="chat-input" placeholder="尽管问...">
+                                <button class="send-btn" id="send-btn">➤</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

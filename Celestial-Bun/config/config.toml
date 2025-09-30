@@ -1,0 +1,76 @@
+# 赛博算命系统 Ego 配置文件
+[app]
+    name = "celestial-bun"
+    version = "1.0.0"
+    mode = "local"  # local, dev, test, prod
+    debug = true
+    enableAccessInterceptorReq = true
+    enableAccessInterceptorRes = true
+
+# HTTP 服务器配置
+[server.http]
+    host = "0.0.0.0"
+    port = 8080
+    enableMetric = true
+    enableAccessLog = true
+    enablePrometheus = true
+    slowLogThreshold = "500ms"
+
+# 数据库配置
+[database.sqlite]
+    driver = "sqlite3"
+    dsn = "data/celestial.db"
+    debug = true
+    maxIdleConns = 10
+    maxOpenConns = 100
+    connMaxLifetime = "300s"
+
+# AI 服务配置
+[ai]
+    provider = "openai"
+    model = "gpt-4"
+    apiKey = ""  # 通过环境变量或命令行参数设置
+    baseURL = "https://api.openai.com/v1"
+    timeout = "60s"
+    maxRetries = 3
+
+# 日志配置
+[logger.default]
+    debug = true
+    level = "info"
+    format = "console"  # console, json
+    writers = ["stderr"]
+    callerSkip = 2
+    addCaller = true
+
+# 链路追踪配置
+[trace.jaeger]
+    endpoint = "http://localhost:14268/api/traces"
+    sampler = 1.0  # 采样率
+
+# 监控配置  
+[metric.prometheus]
+    addr = ":9090"
+    path = "/metrics"
+
+# Redis 配置 (可选)
+[redis.default]
+    addr = "localhost:6379"
+    db = 0
+    password = ""
+    poolSize = 10
+    maxRetries = 3
+
+# 限流配置
+[ratelimit]
+    enable = true
+    qps = 100
+    burst = 200
+
+# 熔断配置
+[breaker]
+    enable = true
+    timeout = "10s"
+    maxRequests = 100
+    interval = "60s"
+    ratio = 0.5

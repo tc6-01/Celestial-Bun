@@ -1,0 +1,62 @@
+# 编译输出
+/bin/
+/build/
+/tmp/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+celestial-bun
+celestial-bun-*
+
+# 测试相关
+*.test
+*.out
+coverage.html
+coverage.out
+
+# 依赖目录
+/vendor/
+
+# Go 工作区文件
+go.work
+
+# 环境配置
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# 数据文件
+*.db
+*.sqlite
+*.sqlite3
+/data/
+logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# MacOS
+.DS_Store
+
+# 临时文件
+build-errors.log
+
+# 配置文件中的敏感信息
+config/config.production.toml
+config/config.local.toml
+
+# Docker
+.dockerignore
+
+# 证书文件
+*.pem
+*.key
+*.crt
