@@ -7,7 +7,7 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
 
-	"celestial-bun/internal/models"
+	"celestial-bun/pkg/models"
 )
 
 // Database 数据库连接

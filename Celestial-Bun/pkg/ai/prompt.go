@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"celestial-bun/internal/bazi"
+	"celestial-bun/pkg/bazi"
 )
 
 // PromptBuilder Prompt构建器

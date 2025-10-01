@@ -5,8 +5,8 @@ import (
 	"strconv"
 	"time"
 
-	"celestial-bun/internal/ai"
-	"celestial-bun/internal/models"
+	"celestial-bun/pkg/ai"
+	"celestial-bun/pkg/models"
 
 	"github.com/gin-gonic/gin"
 	"github.com/gotomicro/ego/core/elog"

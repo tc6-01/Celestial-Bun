@@ -21,14 +21,14 @@ var WuxingMap = map[string]string{
 	"戌": "土", "亥": "水",
 }
 
-// 柱结构
+// Pillar 柱结构
 type Pillar struct {
 	Tiangan string `json:"tiangan"` // 天干
 	Dizhi   string `json:"dizhi"`   // 地支
 	Wuxing  string `json:"wuxing"`  // 五行
 }
 
-// 八字结构
+// Bazi 八字结构
 type Bazi struct {
 	Year  Pillar `json:"year"`  // 年柱
 	Month Pillar `json:"month"` // 月柱
@@ -36,7 +36,7 @@ type Bazi struct {
 	Hour  Pillar `json:"hour"`  // 时柱
 }
 
-// 五行统计
+// WuxingCount 五行统计
 type WuxingCount struct {
 	Wood  int `json:"wood"`  // 木
 	Fire  int `json:"fire"`  // 火
@@ -45,7 +45,7 @@ type WuxingCount struct {
 	Water int `json:"water"` // 水
 }
 
-// 八字分析结果
+// BaziAnalysis 八字分析结果
 type BaziAnalysis struct {
 	Bazi          Bazi        `json:"bazi"`
 	WuxingCount   WuxingCount `json:"wuxing_count"`

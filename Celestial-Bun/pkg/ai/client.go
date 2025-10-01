@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"celestial-bun/internal/bazi"
+	"celestial-bun/pkg/bazi"
 
 	"github.com/sashabaranov/go-openai"
 )

@@ -1,13 +1,12 @@
 package main
-package main
 
 import (
 	"log"
 	"net/http"
 	"time"
 
+	"celestial-bun/pkg/bazi"
 	"github.com/gin-gonic/gin"
-	"celestial-bun/internal/bazi"
 )
 
 func main() {
@@ -19,7 +18,7 @@ func main() {
 
 	// 主页路由
 	r.GET("/", homeHandler)
-	
+
 	// 前端应用页面
 	r.GET("/app", appHandler)
 
@@ -80,7 +79,7 @@ func homeHandler(c *gin.Context) {
     </div>
 </body>
 </html>`
-	
+
 	c.Header("Content-Type", "text/html; charset=utf-8")
 	c.String(http.StatusOK, html)
 }
@@ -123,9 +122,9 @@ func calculateBaziHandler(c *gin.Context) {
 	}
 
 	c.JSON(http.StatusOK, gin.H{
-		"code": 0,
+		"code":    0,
 		"message": "success",
-		"data": analysis,
+		"data":    analysis,
 	})
 }
 
@@ -148,7 +147,7 @@ func chatHandler(c *gin.Context) {
 	response := generateMockAIResponse(req.Question, req.Name, req.Gender)
 
 	c.JSON(http.StatusOK, gin.H{
-		"code": 0,
+		"code":    0,
 		"message": "success",
 		"data": gin.H{
 			"question": req.Question,
@@ -166,10 +165,10 @@ func generateMockAIResponse(question, name, gender string) string {
 		"建议您在做重要决定时多考虑时机，把握好人生的节奏。",
 		"您的感情运势整体良好，建议保持开放的心态。",
 	}
-	
+
 	if len(responses) > 0 {
 		return responses[len(question)%len(responses)]
 	}
-	
+
 	return "感谢您的提问，我正在为您分析..."
 }
