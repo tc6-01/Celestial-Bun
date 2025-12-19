@@ -1,0 +1,219 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    field.mops.io/aid: "11"
+    field.mops.io/appName: svc-user
+    field.mops.io/envId: "1"
+    field.mops.io/updatedAt: "2025-07-09T18:03:57+08:00"
+    field.mops.io/workloadId: "19188"
+    field.mops.io/workloadKind: Deployment
+    field.mops.io/workloadName: svc-user-worker
+    field.mops.io/zoneId: "2"
+    prometheus.io/port: "9003"
+    prometheus.io/scrape: "true"
+  creationTimestamp: "2025-07-09T10:03:57Z"
+  generateName: svc-user-worker-6cf6b588f6-
+  labels:
+    app: svc-user-worker
+    enable: "true"
+    pod-template-hash: 6cf6b588f6
+    version: dev
+  name: svc-user-worker-6cf6b588f6-hxbt2
+  namespace: default
+  ownerReferences:
+  - apiVersion: apps/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: ReplicaSet
+    name: svc-user-worker-6cf6b588f6
+    uid: 461b9d09-d9d5-4eb9-a402-c84c75452cbd
+  resourceVersion: "497004626"
+  uid: 7d20608b-1694-4920-9820-b580fdd5ce9a
+spec:
+  containers:
+  - args:
+    - -c
+    - /data/svc-user worker
+    command:
+    - /bin/sh
+    env:
+    - name: NODE_ENV
+      value: production
+    - name: EGO_LOG_EXTRA_KEYS
+      value: X-Shimo-PAA,X-Shimo-User-Id,X-Shimo-File-Id,X-Shimo-App-Id,X-Shimo-Code
+    - name: EGG_SERVER_ENV
+      value: shimopro
+    - name: MO_MODE
+      value: dev
+    - name: GO_ENV
+      value: production
+    - name: EGO_CONFIG_PATH
+      value: svcconf://svc-conf:50051/?clientID=svc-user&clientSecret=UMgKLqPtBNWWuFZvtrSeoqIenqjgUXwq&confKey=dev.toml
+    - name: GOTRACEBACK
+      value: crash
+    - name: ROLE
+      value: svc-user
+    - name: PRODUCT_MODE
+      value: all
+    - name: CONF_ADDR
+      value: svc-conf:50051
+    - name: PORT
+      value: "9001"
+    - name: DEPLOY_MODE
+      value: saas
+    - name: EGO_LOG_WRITER
+      value: stderr
+    - name: CONF_CLIENT_ID
+      value: svc-user
+    - name: CONF_CLIENT_SECRET
+      value: UMgKLqPtBNWWuFZvtrSeoqIenqjgUXwq
+    - name: HOST
+      value: shimo_im
+    - name: EGO_LOG_TIME_TYPE
+      value: '%S.%f'
+    envFrom:
+    - configMapRef:
+        name: global-configuration
+    image: reg.smvm.cn/cicd/shimo-saas/svc-user:ccc7f838
+    imagePullPolicy: Always
+    lifecycle:
+      preStop:
+        exec:
+          command:
+          - sh
+          - -c
+          - sleep 10s
+    livenessProbe:
+      failureThreshold: 3
+      httpGet:
+        path: /
+        port: 9003
+        scheme: HTTP
+      initialDelaySeconds: 10
+      periodSeconds: 15
+      successThreshold: 1
+      timeoutSeconds: 3
+    name: svc-user-worker
+    ports:
+    - containerPort: 9001
+      protocol: TCP
+    - containerPort: 9003
+      protocol: TCP
+    readinessProbe:
+      failureThreshold: 3
+      httpGet:
+        path: /
+        port: 9003
+        scheme: HTTP
+      initialDelaySeconds: 10
+      periodSeconds: 15
+      successThreshold: 1
+      timeoutSeconds: 3
+    resources:
+      limits:
+        cpu: 200m
+        memory: 128Mi
+      requests:
+        cpu: 100m
+        memory: 32Mi
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /data/config
+      name: config-volume-svc-user
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-vzd8d
+      readOnly: true
+  dnsPolicy: ClusterFirst
+  enableServiceLinks: true
+  imagePullSecrets:
+  - name: regsecret
+  nodeName: 172.17.3.107
+  nodeSelector:
+    beta.kubernetes.io/os: linux
+  preemptionPolicy: PreemptLowerPriority
+  priority: 0
+  restartPolicy: Always
+  schedulerName: default-scheduler
+  securityContext: {}
+  serviceAccount: default
+  serviceAccountName: default
+  terminationGracePeriodSeconds: 44
+  tolerations:
+  - effect: NoExecute
+    key: node.kubernetes.io/not-ready
+    operator: Exists
+    tolerationSeconds: 300
+  - effect: NoExecute
+    key: node.kubernetes.io/unreachable
+    operator: Exists
+    tolerationSeconds: 300
+  volumes:
+  - name: config-volume-svc-user
+    projected:
+      defaultMode: 420
+      sources:
+      - configMap:
+          name: dev-svc-user
+  - name: kube-api-access-vzd8d
+    projected:
+      defaultMode: 420
+      sources:
+      - serviceAccountToken:
+          expirationSeconds: 3607
+          path: token
+      - configMap:
+          items:
+          - key: ca.crt
+            path: ca.crt
+          name: kube-root-ca.crt
+      - downwardAPI:
+          items:
+          - fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+            path: namespace
+status:
+  conditions:
+  - lastProbeTime: null
+    lastTransitionTime: "2025-07-09T10:03:57Z"
+    status: "True"
+    type: Initialized
+  - lastProbeTime: null
+    lastTransitionTime: "2025-07-22T06:07:42Z"
+    status: "True"
+    type: Ready
+  - lastProbeTime: null
+    lastTransitionTime: "2025-07-22T06:07:42Z"
+    status: "True"
+    type: ContainersReady
+  - lastProbeTime: null
+    lastTransitionTime: "2025-07-09T10:03:57Z"
+    status: "True"
+    type: PodScheduled
+  containerStatuses:
+  - containerID: containerd://e1af747da7b374514248deefdc2c5b806c266670c0e28a904ba299419ac4e9e9
+    image: reg.smvm.cn/cicd/shimo-saas/svc-user:ccc7f838
+    imageID: reg.smvm.cn/cicd/shimo-saas/svc-user@sha256:a6a98209d914a531e3b185b42f440b027b587771d3df03c7d04c80ec3718ea12
+    lastState:
+      terminated:
+        containerID: containerd://3146071439b2e868b22310210e39c4fbe4ccd07c4f577941fba3ce74f6c0c6f5
+        exitCode: 0
+        finishedAt: "2025-07-22T06:07:20Z"
+        reason: Completed
+        startedAt: "2025-07-09T10:04:02Z"
+    name: svc-user-worker
+    ready: true
+    restartCount: 1
+    started: true
+    state:
+      running:
+        startedAt: "2025-07-22T06:07:28Z"
+  hostIP: 172.17.3.107
+  phase: Running
+  podIP: 10.245.7.12
+  podIPs:
+  - ip: 10.245.7.12
+  qosClass: Burstable
+  startTime: "2025-07-09T10:03:57Z"

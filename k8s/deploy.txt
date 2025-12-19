@@ -1,0 +1,163 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    deployment.kubernetes.io/revision: "324"
+    field.cattle.io/publicEndpoints: '[{"addresses":["172.17.3.81"],"port":443,"protocol":"HTTPS","serviceName":"default:ingress-f27b134bd2a56d7b8113bfd2553e3003","ingressName":"default:svc-audit","hostname":"shimodev.com","path":"/api/auditlog(.*)$","allNodes":false},{"addresses":["172.17.3.81"],"port":443,"protocol":"HTTPS","serviceName":"default:svc-user","ingressName":"default:svc-user","hostname":"shimodev.com","path":"/lizard-api/(user|org)(/|$)(.*)","allNodes":false},{"addresses":["172.17.3.81"],"port":443,"protocol":"HTTPS","serviceName":"default:svc-user","ingressName":"default:svc-audit","hostname":"shimodev.com","path":"/lizard-api/auditlog(.*)$","allNodes":false},{"addresses":["172.17.3.81"],"port":443,"protocol":"HTTPS","serviceName":"default:svc-user","ingressName":"default:svc-audit","hostname":"api.shimodev.com","path":"/auditlog(.*)$","allNodes":false}]'
+    field.mops.io/aid: "11"
+    field.mops.io/appName: svc-user
+    field.mops.io/envId: "1"
+    field.mops.io/updatedAt: "2025-07-09T18:03:57+08:00"
+    field.mops.io/workloadId: "3097"
+    field.mops.io/workloadKind: Deployment
+    field.mops.io/workloadName: svc-user
+    field.mops.io/zoneId: "2"
+  creationTimestamp: "2024-01-19T03:34:29Z"
+  generation: 612
+  name: svc-user
+  namespace: default
+  resourceVersion: "497003823"
+  uid: dfcde4ba-9660-4e9d-8132-9740d0c12ae3
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: svc-user
+      enable: "true"
+      version: dev
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        field.mops.io/aid: "11"
+        field.mops.io/appName: svc-user
+        field.mops.io/envId: "1"
+        field.mops.io/updatedAt: "2025-07-09T18:03:57+08:00"
+        field.mops.io/workloadId: "3097"
+        field.mops.io/workloadKind: Deployment
+        field.mops.io/workloadName: svc-user
+        field.mops.io/zoneId: "2"
+        prometheus.io/port: "9003"
+        prometheus.io/scrape: "true"
+      creationTimestamp: null
+      labels:
+        app: svc-user
+        enable: "true"
+        version: dev
+    spec:
+      containers:
+      - env:
+        - name: DEPLOY_MODE
+          value: saas
+        - name: CONF_ADDR
+          value: svc-conf:50051
+        - name: PORT
+          value: "9001"
+        - name: EGO_LOG_WRITER
+          value: stderr
+        - name: EGO_LOG_TIME_TYPE
+          value: '%S.%f'
+        - name: GO_ENV
+          value: production
+        - name: EGO_CONFIG_PATH
+          value: svcconf://svc-conf:50051/?clientID=svc-user&clientSecret=UMgKLqPtBNWWuFZvtrSeoqIenqjgUXwq&confKey=dev.toml
+        - name: HOST
+          value: shimodev_com
+        - name: NODE_ENV
+          value: production
+        - name: CONF_CLIENT_ID
+          value: svc-user
+        - name: CONF_CLIENT_SECRET
+          value: UMgKLqPtBNWWuFZvtrSeoqIenqjgUXwq
+        - name: GOTRACEBACK
+          value: crash
+        - name: EGO_LOG_EXTRA_KEYS
+          value: X-Shimo-PAA,X-Shimo-User-Id,X-Shimo-File-Id,X-Shimo-App-Id,X-Shimo-Code
+        - name: PRODUCT_MODE
+          value: all
+        - name: ROLE
+          value: svc-user
+        - name: MO_MODE
+          value: dev
+        envFrom:
+        - configMapRef:
+            name: global-configuration
+        image: reg.smvm.cn/cicd/shimo-saas/svc-user:ccc7f838
+        imagePullPolicy: Always
+        livenessProbe:
+          failureThreshold: 3
+          initialDelaySeconds: 6
+          periodSeconds: 3
+          successThreshold: 1
+          tcpSocket:
+            port: 50051
+          timeoutSeconds: 3
+        name: svc-user
+        ports:
+        - containerPort: 50051
+          protocol: TCP
+        - containerPort: 9001
+          protocol: TCP
+        - containerPort: 9003
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 3
+          initialDelaySeconds: 6
+          periodSeconds: 3
+          successThreshold: 1
+          tcpSocket:
+            port: 50051
+          timeoutSeconds: 3
+        resources:
+          limits:
+            cpu: "1"
+            memory: 1Gi
+          requests:
+            cpu: 100m
+            memory: 256Mi
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /data/config
+          name: config-volume-svc-user
+      dnsPolicy: ClusterFirst
+      imagePullSecrets:
+      - name: regsecret
+      nodeSelector:
+        beta.kubernetes.io/os: linux
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      terminationGracePeriodSeconds: 30
+      volumes:
+      - name: config-volume-svc-user
+        projected:
+          defaultMode: 420
+          sources:
+          - configMap:
+              name: dev-svc-user
+status:
+  availableReplicas: 1
+  conditions:
+  - lastTransitionTime: "2024-10-22T10:39:18Z"
+    lastUpdateTime: "2025-07-09T10:04:10Z"
+    message: ReplicaSet "svc-user-68db95d4dd" has successfully progressed.
+    reason: NewReplicaSetAvailable
+    status: "True"
+    type: Progressing
+  - lastTransitionTime: "2025-07-22T06:07:24Z"
+    lastUpdateTime: "2025-07-22T06:07:24Z"
+    message: Deployment has minimum availability.
+    reason: MinimumReplicasAvailable
+    status: "True"
+    type: Available
+  observedGeneration: 612
+  readyReplicas: 1
+  replicas: 1
+  updatedReplicas: 1

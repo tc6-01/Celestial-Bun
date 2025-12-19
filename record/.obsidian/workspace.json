@@ -1,0 +1,183 @@
+{
+  "main": {
+    "id": "251e8fc07c0abedd",
+    "type": "split",
+    "children": [
+      {
+        "id": "bc689a076a649786",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "557dda2122ffd542",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "文件生命周期.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "文件生命周期"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "051238619a01a7ed",
+    "type": "split",
+    "children": [
+      {
+        "id": "69bd3a5c9cb4bc08",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "c8d01c26b78b370d",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          },
+          {
+            "id": "835fc4cf89454784",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
+            }
+          },
+          {
+            "id": "df1a108153875ee4",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "书签"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "56f0b55f9ee9da0d",
+    "type": "split",
+    "children": [
+      {
+        "id": "cfa88de3d4db1eef",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "98739314c6afdbe3",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "文件生命周期.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "文件生命周期 的反向链接列表"
+            }
+          },
+          {
+            "id": "2e0ebd315dd35ee8",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "文件生命周期.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "文件生命周期 的出链列表"
+            }
+          },
+          {
+            "id": "a49a17ab85dc5582",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "514ca121091ee38d",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "文件生命周期.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "文件生命周期 的大纲"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:新建白板": false,
+      "daily-notes:打开/创建今天的日记": false,
+      "templates:插入模板": false,
+      "command-palette:打开命令面板": false
+    }
+  },
+  "active": "557dda2122ffd542",
+  "lastOpenFiles": [
+    "analyze.md",
+    "数据模型.png",
+    "文件生命周期.md",
+    "数据模型.md",
+    "2025-08-14.md",
+    "OPPO 埋点上报异常排查.md",
+    "sop.md",
+    "svc-user代码熟悉.md",
+    "PATCH-files-share-分析.md"
+  ]
+}

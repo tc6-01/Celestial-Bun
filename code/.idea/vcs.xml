@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="VcsDirectoryMappings">
+    <mapping directory="$PROJECT_DIR$/.." vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/admin" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/api" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/app-api" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/cetus" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/crdt" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/crm-be" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/dashboard" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/drive-be" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/ego" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/ego-component" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/ego-doc" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/egorm" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/external-api-doc" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/grpc-go-gen" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/libprovider" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/loro" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/mo-grpc-protos" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/order-be" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/pb" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/pri-init" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/pri-init/cmd/template/template-resources" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/sdk-api" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/sdk-demo-java" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/sdk-sdk-java" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/storage-gateway" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/svc-audit" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/svc-auth" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/svc-billing" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/svc-edit" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/svc-file" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/svc-grpc-protos" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/svc-mocro-auth" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/svc-office" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/svc-order" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/svc-ot" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/svc-private-boss-stats" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/svc-reaction" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/svc-search" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/svc-thirdparty" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/svc-tracking" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/svc-tracking-convertor" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/svc-user" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/svc-utils" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/yjs" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/zap" vcs="Git" />
+  </component>
+</project>

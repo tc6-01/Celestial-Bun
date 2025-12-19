@@ -1,0 +1,28 @@
+{
+  "name": "crdt-demo",
+  "version": "1.0.0",
+  "description": "CRDT algorithm learning demos with Yjs and Loro",
+  "main": "index.js",
+  "scripts": {
+    "demo:yjs": "node yjs-demo.js",
+    "demo:loro": "node loro-demo.js",
+    "demo:python": "python3 crdt-simple-python.py",
+    "demo:all": "npm run demo:yjs && npm run demo:loro && npm run demo:python"
+  },
+  "keywords": [
+    "crdt",
+    "yjs",
+    "loro",
+    "collaborative-editing",
+    "distributed-systems"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "loro-crdt": "^1.10.0",
+    "yjs": "^13.6.27"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
